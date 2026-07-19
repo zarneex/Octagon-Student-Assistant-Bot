@@ -1,11 +1,11 @@
 const express = require('express');
 const mysql = require('mysql2/promise');
-const TelegramBot = require('node-telegram-bot-api');
+const { TelegramBot } = require('node-telegram-bot-api');
 const app = express();
 const PORT = 3000;
 
 // Токен телеграм бота
-const token = 'YOUR_TELEGRAM_BOT_TOKEN';
+const token = '8775331835:AAFMM1fj_jcUv1VZ30yGPAq8cFOklebWCpM';
 
 // Создание экземпляра бота
 const bot = new TelegramBot(token, { polling: true });

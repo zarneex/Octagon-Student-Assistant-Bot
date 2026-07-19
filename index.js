@@ -13,17 +13,40 @@ const bot = new TelegramBot(token, { polling: true });
 // Ответ бота на команду /start
 bot.onText(/\/start/, (msg) => {
     const chatId = msg.chat.id;
-    bot.sendMessage(chatId, 'Привет, октагон!');
+    bot.sendMessage(chatId, 'Привет, октагон! \n/help - Показать список команд\n');
 });
 
-// Ответ бота на любое текстовое сообщение (в начале диалога)
+// Команда /help - возвращает список команд
+bot.onText(/\/help/, (msg) => {
+    const chatId = msg.chat.id;
+    const response = "Список доступных команд:\n" +
+                     "/help - Показать список команд\n" +
+                     "/site - Ссылка на сайт Октагона\n" +
+                     "/creator - ФИО создателя бота";
+    bot.sendMessage(chatId, response);
+});
+
+// Команда /site - отправляет ссылку на сайт
+bot.onText(/\/site/, (msg) => {
+    const chatId = msg.chat.id;
+    bot.sendMessage(chatId, "https://octagon-students.ru/");
+});
+
+// Команда /creator - отправляет ФИО создателя
+bot.onText(/\/creator/, (msg) => {
+    const chatId = msg.chat.id;
+    bot.sendMessage(chatId, "Власов Максим Сергеевич");
+});
+
+// Ответ бота на любое текстовое сообщение
 bot.on('message', (msg) => {
     const chatId = msg.chat.id;
     const text = msg.text;
 
-    if (text === '/start') return; // Игнорируем, так как обработано выше
+    // Если сообщение начинается с /, игнорируем его здесь, так как оно обрабатывается через onText
+    if (text && text.startsWith('/')) return;
 
-    bot.sendMessage(chatId, 'Привет, октагон!');
+    bot.sendMessage(chatId, 'Привет, октагон! \n/help - Показать список команд\n');
 });
 
 // Настройка подключения к MySQL (XAMPP)

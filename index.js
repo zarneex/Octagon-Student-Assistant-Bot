@@ -1,7 +1,30 @@
 const express = require('express');
 const mysql = require('mysql2/promise');
+const TelegramBot = require('node-telegram-bot-api');
 const app = express();
 const PORT = 3000;
+
+// Токен телеграм бота
+const token = 'YOUR_TELEGRAM_BOT_TOKEN';
+
+// Создание экземпляра бота
+const bot = new TelegramBot(token, { polling: true });
+
+// Ответ бота на команду /start
+bot.onText(/\/start/, (msg) => {
+    const chatId = msg.chat.id;
+    bot.sendMessage(chatId, 'Привет, октагон!');
+});
+
+// Ответ бота на любое текстовое сообщение (в начале диалога)
+bot.on('message', (msg) => {
+    const chatId = msg.chat.id;
+    const text = msg.text;
+
+    if (text === '/start') return; // Игнорируем, так как обработано выше
+
+    bot.sendMessage(chatId, 'Привет, октагон!');
+});
 
 // Настройка подключения к MySQL (XAMPP)
 const pool = mysql.createPool({
